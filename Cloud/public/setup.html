@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Dots Cloud setup</title>
+	<link rel="stylesheet" href="/panel-assets/style.css">
+</head>
+<body>
+<main class="setup-page">
+	<section class="card" aria-labelledby="setup-title">
+		<h1 id="setup-title" data-key="setup_heading"></h1>
+		<p id="setup-notice" class="error-text" role="alert" hidden></p>
+		<form id="setup-form" class="settings-form">
+			<label><span data-key="setup_code"></span>
+				<input name="setup_code" type="password" maxlength="64" required></label>
+			<label><span data-key="field_admin_email"></span>
+				<input name="admin_email" type="email" autocomplete="email" required></label>
+			<label><span data-key="setup_client_id"></span>
+				<input name="client_id" type="text" required></label>
+			<label><span data-key="setup_client_secret"></span>
+				<input name="client_secret" type="password" required></label>
+			<label><span data-key="setup_callback"></span>
+				<input id="setup-callback" type="url" readonly></label>
+			<div class="actions">
+				<button id="setup-copy" type="button" data-key="setup_copy" disabled></button>
+				<button class="primary" type="submit" data-key="setup_sign_in" disabled></button>
+			</div>
+		</form>
+	</section>
+</main>
+<script type="module" src="/panel-assets/setup.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+	"compilerOptions": {
+		"allowJs": true,
+		"noEmit": true,
+		"module": "NodeNext",
+		"types": [
+			"node"
+		],
+		"lib": [
+			"ESNext"
+		]
+	},
+	"include": [
+		"*.cjs",
+		"src/**/*.cjs",
+		"src/**/*.mjs"
+	]
+}

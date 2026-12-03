@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Dots — Cloud</title>
+	<link rel="icon" href="/assets/favicon.ico">
+	<link rel="stylesheet" href="/panel-assets/style.css">
+</head>
+<body>
+<aside class="rail">
+	<a class="home" href="/" aria-label="Dots Cloud">
+		<svg viewBox="0 0 24 24">
+			<path d="M20 16.6A5 5 0 0 0 18 7a6 6 0 0 0-11.5 1.8A4 4 0 0 0 6 17h12"/>
+		</svg>
+	</a>
+	<nav aria-label="Cloud">
+		<a href="#state" data-view="state" data-label="panel_state">
+			<svg viewBox="0 0 24 24">
+				<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+			</svg>
+		</a>
+		<a href="#tools" data-view="tools" data-label="panel_tools">
+			<svg viewBox="0 0 24 24">
+				<path d="m14.7 6.3 3 3 3.6-3.6a6 6 0 0 1-7.9 7.9l-7.7 7.7a2.1 2.1 0 0 1-3-3l7.7-7.7a6 6 0 0 1 7.9-7.9z"/>
+			</svg>
+		</a>
+		<a href="#settings" data-view="settings" data-label="panel_settings">
+			<svg viewBox="0 0 24 24">
+				<path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 8h6"/>
+			</svg>
+		</a>
+	</nav>
+	<form class="exit" action="/auth/logout" method="post">
+		<button data-label="logout">
+			<svg viewBox="0 0 24 24">
+				<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4m7 14 5-5-5-5m5 5H9"/>
+			</svg>
+		</button>
+	</form>
+</aside>
+<main>
+	<header>
+		<div><span class="eyebrow">Dots / Cloud</span>
+			<h1 id="heading"></h1></div>
+		<button id="refresh" data-key="refresh"></button>
+	</header>
+	<p id="notice" role="status" hidden></p>
+	<section id="state" class="view">
+		<div id="status-cards" class="status-grid" aria-live="polite"></div>
+		<section class="card stream" aria-labelledby="stream-heading">
+			<div class="bar">
+				<h2 id="stream-heading" data-key="panel_stream"></h2>
+				<span id="stream-state" role="status"></span>
+			</div>
+			<form id="stream-form" class="filters">
+				<label class="grow"><span data-key="panel_stream_channel"></span>
+					<input type="text" name="channel" required></label>
+				<button type="submit" data-key="panel_stream_start"></button>
+				<button type="button" id="stream-restart" data-key="panel_stream_restart"></button>
+				<button type="button" id="stream-stop" data-key="panel_stream_stop"></button>
+			</form>
+			<p id="stream-note" class="muted" hidden></p>
+			<p id="stream-error" class="error-text" hidden></p>
+			<details id="stream-details" hidden>
+				<summary data-key="panel_stream_details"></summary>
+				<dl id="stream-parts"></dl>
+			</details>
+		</section>
+		<section class="card journal">
+			<div class="bar"><h2 data-key="panel_journal"></h2><a id="download-log" class="button quiet"
+																  data-key="panel_download_log"></a></div>
+			<form id="log-filter" class="filters">
+				<label><span data-key="panel_log_day"></span><input type="date" name="day" required></label>
+				<label><span data-key="panel_source"></span><select name="source">
+					<option value="" data-key="panel_all"></option>
+					<option>mcp</option>
+					<option>telegram</option>
+					<option>slack</option>
+					<option>twitch</option>
+					<option>stream</option>
+					<option>ydisk</option>
+					<option>files</option>
+					<option>tunnel</option>
+					<option>settings</option>
+					<option>notifications</option>
+					<option>cloud</option>
+				</select></label>
+				<label><span data-key="panel_level"></span><select name="level">
+					<option value="" data-key="panel_all"></option>
+					<option value="error" data-key="panel_errors"></option>
+					<option value="warning" data-key="panel_warnings"></option>
+					<option value="info" data-key="panel_events"></option>
+				</select></label>
+				<label class="grow"><span data-key="search"></span><input type="search" name="search"></label>
+				<button data-key="panel_show"></button>
+			</form>
+			<div id="log-scroll" class="log-scroll">
+				<table>
+					<thead>
+					<tr>
+						<th data-key="panel_time"></th>
+						<th data-key="panel_source"></th>
+						<th data-key="panel_operation"></th>
+						<th data-key="panel_result"></th>
+						<th data-key="panel_duration"></th>
+					</tr>
+					</thead>
+					<tbody id="reports"></tbody>
+				</table>
+			</div>
+			<div class="bar pagination"><span id="log-count"></span>
+				<div class="actions">
+					<button id="newer" data-key="panel_newer"></button>
+					<button id="older" data-key="panel_older"></button>
+				</div>
+			</div>
+		</section>
+	</section>
+	<section id="tools" class="view" hidden>
+		<div id="tool-list"></div>
+	</section>
+	<section id="settings" class="view" hidden>
+		<div id="settings-tabs" class="tabs" role="tablist" data-label="panel_settings"></div>
+		<div id="settings-content"></div>
+	</section>
+</main>
+<dialog id="report-detail">
+	<div class="bar"><h2 id="report-title"></h2>
+		<button id="close-report" data-key="panel_close"></button>
+	</div>
+	<div id="report-content"></div>
+</dialog>
+<script type="module" src="/panel-assets/app.mjs"></script>
+</body>
+</html>

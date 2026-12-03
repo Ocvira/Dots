@@ -1,0 +1,19 @@
+{
+	"name": "dots",
+	"private": true,
+	"type": "module",
+	"workspaces": [
+		"Cloud"
+	],
+	"engines": {
+		"node": ">=24.5.0"
+	},
+	"scripts": {
+		"cloud": "node Cloud/src/main.cjs"
+	},
+	"devDependencies": {
+		"@types/express": "^5.0.6",
+		"@types/node": "^24.19.2",
+		"@types/ws": "^8.18.2"
+	}
+}
